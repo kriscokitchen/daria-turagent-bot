@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: daria-turagent-bot
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_CHAT_IDS
+        value: "847781096"
+      - key: DB_PATH
+        value: data/bot.sqlite3
+      - key: CONTENT_CONFIG_PATH
+        value: config/content.toml
+      - key: REMINDER_DELAY_MINUTES
+        value: "15"
+      - key: OUTBOX_POLL_INTERVAL
+        value: "1.0"
+      - key: LEAD_COOLDOWN_MINUTES
+        value: "15"
+      - key: MAX_LEADS_PER_DAY
+        value: "3"
+      - key: MAX_BRIDGE_MSGS_PER_HOUR
+        value: "5"
