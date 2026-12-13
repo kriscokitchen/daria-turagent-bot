@@ -17,6 +17,9 @@ dev = [
     "pytest-asyncio>=0.24.0,<2.0.0",
 ]
 
+[tool.setuptools.packages.find]
+include = ["bot*"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 pythonpath = ["."]
